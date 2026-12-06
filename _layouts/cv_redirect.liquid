@@ -1,0 +1,24 @@
+{% comment %}
+  The CV is a PDF with a fixed name in assets/pdf/ (set with cv_pdf in the page front matter).
+  This page only sends the visitor there, so /cv/ and the navbar entry keep working.
+{% endcomment %}
+{% assign cv_url = page.cv_pdf | prepend: '/assets/pdf/' | relative_url %}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>CV | {{ site.first_name }} {{ site.last_name }}</title>
+    <link rel="canonical" href="{{ cv_url | prepend: site.url }}">
+    <meta http-equiv="refresh" content="0; url={{ cv_url }}">
+    <script>
+      window.location.replace('{{ cv_url }}');
+    </script>
+  </head>
+  <body>
+    <p>
+      The CV is a PDF: <a href="{{ cv_url }}">{{ page.cv_pdf }}</a>
+    </p>
+  </body>
+</html>
