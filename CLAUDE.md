@@ -23,9 +23,9 @@ Academic personal website for **Javier Fumanal Idocin** (Postdoc YUFE MSCA fello
 | `_pages/publications.md`   | Publications page (auto-generated from BibTeX)                             |
 | `_pages/projects.md`       | Project showcase                                                           |
 | `_pages/software.md`       | Software page (Ex-Fuzzy and other tools)                                   |
-| `_pages/cv.md`             | Curriculum vitae                                                           |
+| `_pages/cv.md`             | `/cv/` and the navbar entry: only a redirect to the CV PDF                 |
+| `assets/pdf/CV_Javier_Fumanal.pdf` | The CV itself. Fixed name: its URL is the link given to employers          |
 | `_bibliography/papers.bib` | BibTeX file with all publications                                          |
-| `_data/cv.yml`             | Structured CV data                                                         |
 | `_news/`                   | News/announcements (markdown files)                                        |
 | `_projects/`               | Project showcase pages                                                     |
 | `_sass/`                   | SCSS stylesheets                                                           |
@@ -63,7 +63,18 @@ Research and Projects are hidden from the navbar (`nav: false`) but still built,
 
 ### Update CV
 
-Edit `_data/cv.yml` for structured data, or `_pages/cv.md` for layout changes
+The CV is a PDF, not a page. Its public link is `https://fuminides.github.io/assets/pdf/CV_Javier_Fumanal.pdf`, and
+`/cv/` (the navbar entry) redirects to it through `_layouts/cv_redirect.liquid`.
+
+The website copy has no phone number (the site is public and crawled); the copy sent directly to employers keeps it.
+
+1. Build the web copy from `~/Documents/ResumeFumanal/cv.tex` on the Mac Studio:
+   `latexmk -lualatex -outdir=build_web -usepretex='\def\webversion{1}' cv.tex`
+2. Check that the phone is not in it: `pdftotext build_web/cv.pdf - | grep 629` prints nothing
+3. Overwrite `assets/pdf/CV_Javier_Fumanal.pdf` with `build_web/cv.pdf` and push
+
+Never rename or move that file: the link has been given to employers. If the name ever has to change, change
+`cv_pdf` in `_pages/cv.md` too and leave a copy under the old name.
 
 ### Modify styling
 
